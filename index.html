@@ -9,7 +9,7 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 
-    <title>дадаизм</title>
+    <title>dadaism -Rojer ?</title>
   <meta name="description" content="dadaism.ru — дада.">
   <meta name="keywords" content="dadaism, дадаизм, 1916, авангард, Роджер ?, imaginalis, hermeticum, Вера Альпийская, Вальдемар Бубен, Тристан Тцара, Юлиус Эвола">
   <meta name="author" content="Rojer ?">
@@ -66,7 +66,13 @@
       #lyuboe img { display: block; max-width: 100%; max-height: 340px; margin: 0 auto 30px auto; }
       .kucha { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; margin-top: 40px; }
       .kucha img { max-width: 220px; max-height: 240px; }
-      .kucha audio, .text audio { width: 300px; }
+      .pleer { display: inline-flex; align-items: center; gap: 10px; width: 360px; box-sizing: border-box; padding: 8px 12px; background: #000; border: 4px ridge #e00000; color: #fff; text-align: left; }
+      .pleer button { width: 36px; height: 36px; flex: none; border: 2px dashed #fff; border-radius: 50%; background: #e00000; color: #fff; font-size: 15px; cursor: pointer; }
+      .pleer div { flex: 1; min-width: 0; }
+      .pleer b { display: block; text-align: center; font-family: "B52", "Times New Roman", serif; color: #ff8171; }
+      .pleer input { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; cursor: pointer; background: url("/safsepa.gif") repeat-x left center / auto 8px; }
+      .pleer input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 22px; border: 0; background: url("/safbul1a.gif") no-repeat center / contain; }
+      .pleer input::-moz-range-thumb { width: 34px; height: 22px; border: 0; border-radius: 0; background: url("/safbul1a.gif") no-repeat center / contain; }
       #vsyakoe { width: 600px; }
       #cvetochki img { max-height: 340px; }
       .sepa { display: block; max-width: 760px; margin: 40px auto 0 auto; }
@@ -78,10 +84,10 @@
          <div class="box-title"><h1><img src="/bg-footer.png" width="760" height="110" alt="dadaism.ru" style="display:block;"></h1>
           </div>
          <hr wigth="760">
-         <div class="box beta"><h2>Душа - это цыганка, душа это - танцовщица, Кармен, она длинноногая чужестранка. Душа - это сапоги скороходы, душа - это ковер самолет!</h2>
+         <div class="box beta"><h2>DaDa</h2>
           </div>
          <div class="box text"><p>Добро Нужаловать</p>
-            <audio controls loop preload="none" src="/dadainterlude.mp3" title="интерлюдия"></audio>
+            <div class="pleer"><button type="button" aria-label="пуск / пауза">&#9654;</button><div><b>интерлюдия</b><input type="range" min="0" max="100" step="0.1" value="0" aria-label="перемотка"></div><audio loop preload="none" src="/dadainterlude.mp3"></audio></div>
           </div>
          <hr width="760">
           <div class="box links"><p>
@@ -89,7 +95,7 @@
              <a href="https://hermeticum.ru" target="_blank" rel="noopener" title="hermeticum.ru"><img src="/hermeticum_futer.png" width="190" height="28" alt="hermeticum.ru" border="0" style="vertical-align:middle;"></a>
                </p></div>
             <div class="box poembook"><p><a href="https://poembook.ru/id149969" target="_blank" rel="noopener" title="Поэмбук"><img src="/poembook.png" width="50" height="22" alt="Поэмбук" border="0"></a></p></div>
-            <div class="box footer"><p>&copy;Знаете, давайте оставим Антарктиду пингвинам, а нефть не будем считать...</p></div>
+            <div class="box footer"><p>&copy; Rojer ?</p></div>
             <div class="box kucha" id="vsyakoe">
             <img src="/firamir.jpg" alt="">
             <img src="/xova.jpg" alt="">
@@ -98,7 +104,7 @@
             <img src="/gohtic.gif" alt="">
             <img src="/pic8.webp" alt="">
             <img src="/picKAME.webp" alt="">
-            <audio controls preload="none" src="/lesbos.mp3" title="lesbos"></audio>
+            <div class="pleer"><button type="button" aria-label="пуск / пауза">&#9654;</button><div><b>lesbos</b><input type="range" min="0" max="100" step="0.1" value="0" aria-label="перемотка"></div><audio preload="none" src="/lesbos.mp3"></audio></div>
             </div>
             <img class="sepa" src="/safsepa.gif" alt="">
             <div class="box kucha" id="gifki">
@@ -122,6 +128,19 @@
             <img src="/pipa1.gif" alt="">
             <img src="/lestnica.WEBP" alt="">
           </div>
+     <script>
+       document.querySelectorAll('.pleer').forEach(function (p) {
+         var a = p.querySelector('audio'), b = p.querySelector('button'), r = p.querySelector('input');
+         b.onclick = function () { a.paused ? a.play() : a.pause(); };
+         a.onplay = function () {
+           document.querySelectorAll('audio, video').forEach(function (m) { if (m !== a) m.pause(); });
+           b.innerHTML = '&#10074;&#10074;';
+         };
+         a.onpause = function () { b.innerHTML = '&#9654;'; };
+         a.ontimeupdate = function () { if (a.duration) r.value = a.currentTime / a.duration * 100; };
+         r.oninput = function () { if (a.duration) a.currentTime = r.value / 100 * a.duration; };
+       });
+     </script>
      </body>
 </html>
           

@@ -6,9 +6,13 @@
    <meta http-equiv="Content-Language" content="ru">
    <meta name="viewport" content="width=1400">
 
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <title>дадаизм</title>
   <meta name="description" content="dadaism.ru — дада.">
   <meta name="keywords" content="dadaism, дадаизм, 1916, авангард, Роджер ?, imaginalis, hermeticum, Вера Альпийская, Вальдемар Бубен, Тристан Тцара, Юлиус Эвола">
@@ -59,13 +63,9 @@
        a:vidited { color:#c7a08d; }
        a:hover { color:ffffff; background-color: #9e1b14; }
       body { position: relative; }
-      #video { position: absolute; left: 20px; top: 205px; bottom: 20px; width: 280px; }
-      #video .kvadrat { position: sticky; top: 20px; width: 280px; height: 280px; overflow: hidden; }
+      #video { position: absolute; left: 20px; top: 230px; width: 280px; }
+      #video .kvadrat { width: 280px; height: 280px; overflow: hidden; }
       #video video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); cursor: pointer; }
-      #lyuboe { position: absolute; right: 20px; top: 820px; width: 280px; }
-      #lyuboe img { display: block; max-width: 100%; max-height: 340px; margin: 0 auto 30px auto; }
-      .kucha { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; margin-top: 40px; }
-      .kucha img { max-width: 220px; max-height: 240px; }
       .pleer { display: inline-flex; align-items: center; gap: 10px; width: 360px; text-align: left; }
       .pleer button { width: 44px; height: 32px; flex: none; border: 0; padding: 0; cursor: pointer; background: url("/safbul1a.gif") no-repeat center / contain; }
       .pleer.igraet button { transform: rotate(90deg); }
@@ -74,9 +74,14 @@
       .pleer input { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; cursor: pointer; background: url("/safsepa.gif") repeat-x left center / auto 8px; }
       .pleer input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 22px; border: 0; background: url("/safbul1a.gif") no-repeat center / contain; }
       .pleer input::-moz-range-thumb { width: 34px; height: 22px; border: 0; border-radius: 0; background: url("/safbul1a.gif") no-repeat center / contain; }
-      #vsyakoe { width: 600px; }
-      #cvetochki img { max-height: 340px; }
-      .sepa { display: block; max-width: 760px; margin: 40px auto 0 auto; }
+      .box-title { position: -webkit-sticky; position: sticky; top: 0; z-index: 20; }
+      .box-title h1 { margin-top: 0; margin-bottom: 0; }
+      body { background-image: linear-gradient(rgba(12,6,16,.5), rgba(12,6,16,.72)), url("/bg-page.png"); }
+      #scena { position: relative; width: 1400px; height: 1600px; margin: 30px auto 0 auto; }
+      #scena > img, #scena .lesbos { position: absolute; }
+      #scena > img { filter: sepia(.25) brightness(.88) drop-shadow(0 14px 22px rgba(0,0,0,.85)); transition: filter 1.2s; }
+      #scena > img:hover { filter: drop-shadow(0 0 28px rgba(224,0,0,.7)); }
+      .lesbos { left: 450px; top: 790px; z-index: 7; }
        </style>
 </head>
 
@@ -97,38 +102,32 @@
                </p></div>
             <div class="box poembook"><p><a href="https://poembook.ru/id149969" target="_blank" rel="noopener" title="Поэмбук"><img src="/poembook.png" width="50" height="22" alt="Поэмбук" border="0"></a></p></div>
             <div class="box footer"><p>&copy;Знаете, давайте оставим Антарктиду пингвинам, а нефть не будем считать...</p></div>
-            <div class="box kucha" id="vsyakoe">
-            <img src="/firamir.jpg" alt="">
-            <img src="/xova.jpg" alt="">
-            <img src="/Aurora-8.jpg" alt="">
-            <img src="/kiss.gif" alt="">
-            <img src="/gohtic.gif" alt="">
-            <img src="/pic8.webp" alt="">
-            <img src="/picKAME.webp" alt="">
-            <div class="pleer"><button type="button" aria-label="пуск / пауза"></button><div><b>lesbos</b><input type="range" min="0" max="100" step="0.1" value="0" aria-label="перемотка"></div><audio preload="none" src="/lesbos.mp3"></audio></div>
-            </div>
-            <img class="sepa" src="/safsepa.gif" alt="">
-            <div class="box kucha" id="gifki">
-            <img src="/eye1.gif" alt="">
-            <img src="/aloha3.gif" alt="">
-            <img src="/eye2.gif" alt="">
-            <img src="/gif5.gif" alt="">
-            <img src="/graphic3.gif" alt="">
-            <img src="/safbul1a.gif" alt="">
-            </div>
-            <div class="box kucha" id="cvetochki">
-            <img src="/Cvetok1.webp" alt="">
-            <img src="/PGCvetok4.webp" alt="">
-            <img src="/PGCvetok7.webp" alt="">
-            </div>
           </center>
-          <div id="video"><div class="kvadrat"><video src="/saveme.mp4#t=0.1" loop playsinline preload="metadata" title="Нажми: пуск / пауза" onclick="this.paused ? this.play() : this.pause()"></video></div></div>
-          <div id="lyuboe">
-            <img src="/girl.webp" alt="">
-            <img src="/talon.gif" alt="">
-            <img src="/pipa1.gif" alt="">
-            <img src="/lestnica.WEBP" alt="">
+          <div id="scena">
+            <img src="/gif5.gif" alt="" style="left:330px;top:40px;width:120px;z-index:6">
+            <img src="/kiss.gif" alt="" style="left:470px;top:90px;width:270px;z-index:2">
+            <img src="/Aurora-8.jpg" alt="" style="left:770px;top:80px;width:250px;z-index:1">
+            <img src="/xova.jpg" alt="" style="left:1045px;top:0px;width:190px;z-index:2">
+            <img src="/firamir.jpg" alt="" style="left:80px;top:130px;width:250px;z-index:1">
+            <img src="/girl.webp" alt="" style="left:170px;top:225px;width:300px;z-index:3">
+            <img src="/picKAME.webp" alt="" style="left:545px;top:310px;width:330px;z-index:4">
+            <img src="/pic8.webp" alt="" style="left:925px;top:235px;width:270px;z-index:3">
+            <img src="/eye1.gif" alt="" style="left:45px;top:560px;width:60px;z-index:1">
+            <img src="/eye2.gif" alt="" style="left:1310px;top:440px;width:60px;z-index:1">
+            <img src="/lestnica.WEBP" alt="" style="left:835px;top:545px;width:215px;z-index:5">
+            <img src="/pipa1.gif" alt="" style="left:1085px;top:610px;width:250px;z-index:2">
+            <img src="/aloha3.gif" alt="" style="left:430px;top:690px;width:150px;z-index:5">
+            <img src="/talon.gif" alt="" style="left:165px;top:830px;width:180px;z-index:2">
+            <img src="/graphic3.gif" alt="" style="left:390px;top:860px;width:450px;z-index:2">
+            <img src="/gohtic.gif" alt="" style="left:530px;top:1000px;width:170px;z-index:3">
+            <img src="/safbul1a.gif" alt="" style="left:890px;top:1070px;width:70px;z-index:6">
+            <img src="/safsepa.gif" alt="" style="left:100px;top:1440px;width:1200px;z-index:1;height:10px">
+            <img src="/Cvetok1.webp" alt="" style="left:30px;top:1100px;width:330px;z-index:5">
+            <img src="/PGCvetok4.webp" alt="" style="left:890px;top:1180px;width:230px;z-index:4">
+            <img src="/PGCvetok7.webp" alt="" style="left:1055px;top:1060px;width:320px;z-index:5">
+            <div class="lesbos"><div class="pleer"><button type="button" aria-label="пуск / пауза"></button><div><b>lesbos</b><input type="range" min="0" max="100" step="0.1" value="0" aria-label="перемотка"></div><audio preload="none" src="/lesbos.mp3"></audio></div></div>
           </div>
+          <div id="video"><div class="kvadrat"><video src="/saveme.mp4#t=0.1" loop playsinline preload="metadata" title="Нажми: пуск / пауза" onclick="this.paused ? this.play() : this.pause()"></video></div></div>
      <script>
        document.querySelectorAll('.pleer').forEach(function (p) {
          var a = p.querySelector('audio'), b = p.querySelector('button'), r = p.querySelector('input');

@@ -91,6 +91,9 @@
       #podval { position: relative; width: 1400px; margin: 0 auto -15px auto; background: url("/bg-podval.jpg") repeat; border-top: 12px ridge #5a0a18; overflow: hidden; }
       #podval > * { position: absolute; }
       #podval img { box-shadow: 0 10px 24px #000; }
+      #video .kvadrat { position: relative; border: 4px ridge #e00000; }
+      #pusk { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; color: #fff; font: bold 40px "Times New Roman", serif; text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 18px #000; cursor: pointer; }
+      #pusk.idet img { visibility: hidden; }
        </style>
 </head>
 
@@ -158,7 +161,7 @@
 <div class="zap bumaga" style="position:absolute;left:1125px;top:165px;width:240px">Капал дожь на лицо, и на дланно-нагана</div>
 <div class="zap krov" style="position:absolute;left:1150px;top:300px;width:200px">Что ты знаешь о декадансе, шваль?</div>
 <div class="zap noch" style="position:absolute;left:1120px;top:400px;width:250px">Идол эпохи техногенного одиночества</div>
-          <div id="video"><div class="kvadrat"><video src="/saveme.mp4#t=0.1" loop playsinline preload="metadata" title="Нажми: пуск / пауза" onclick="this.paused ? this.play() : this.pause()"></video></div></div>
+          <div id="video"><div class="kvadrat"><video id="klip" src="/saveme.mp4#t=0.1" muted loop playsinline preload="auto"></video><button type="button" id="pusk" aria-label="пуск / пауза"><img src="/playradio.gif" alt="" width="70"></button></div></div>
      <script>
        document.querySelectorAll('.pleer').forEach(function (p) {
          var a = p.querySelector('audio'), b = p.querySelector('button'), r = p.querySelector('input');
@@ -171,6 +174,24 @@
          a.ontimeupdate = function () { if (a.duration) r.value = a.currentTime / a.duration * 100; };
          r.oninput = function () { if (a.duration) a.currentTime = r.value / 100 * a.duration; };
        });
+     </script>
+     <script>
+       (function () {
+         var v = document.getElementById('klip'), b = document.getElementById('pusk'), user = false;
+         function kadr() { if (!user) { v.pause(); v.currentTime = 0.1; } }
+         v.addEventListener('playing', kadr, { once: true });
+         var p = v.play(); if (p) p.catch(function () {});
+         b.onclick = function () {
+           if (!user) { user = true; v.muted = false; v.currentTime = 0; v.play(); }
+           else if (v.paused) v.play(); else v.pause();
+         };
+         v.onplay = function () {
+           if (!user) return;
+           b.classList.add('idet');
+           document.querySelectorAll('audio').forEach(function (a) { a.pause(); });
+         };
+         v.onpause = function () { b.classList.remove('idet'); };
+       })();
      </script>
      </body>
 </html>

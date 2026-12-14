@@ -59,11 +59,9 @@
                       0 3px 2px rgba(255,235,225,.9), 0 -5px 10px rgba(70,0,0,.65); }
   .date { display: block; margin-top: .2em; font-family: "Ruslan Display", Georgia, serif; font-weight: 400; color: #c00000; }
   main { padding-top: 6vh; }
-  footer { margin-top: 3vh; padding-bottom: 3vh; color: #ffb8a6; font: italic calc(var(--f) * .032)/1.4 "Old Standard TT", "Times New Roman", serif; text-shadow: none; }
-  footer p { display: table; margin: .4em auto; max-width: 92vw;
-             background: linear-gradient(90deg, #ffe2d2, #ff9c8a 30%, #ffd6c4 60%, #ff8a7a);
-             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-             filter: drop-shadow(1px 1px 0 #3a0000) drop-shadow(-1px -1px 0 #3a0000) drop-shadow(0 0 3px rgba(0,0,0,.7)); }
+  footer { margin-top: 3vh; padding-bottom: 3vh; font: italic 700 calc(var(--f) * .032)/1.4 "Old Standard TT", "Times New Roman", serif; }
+  footer p { margin: .4em auto; max-width: 92vw; color: #ffc4b2;
+             text-shadow: -2px 0 #3a0000, 2px 0 #3a0000, 0 -2px #3a0000, 0 2px #3a0000, -1.5px -1.5px 0 #3a0000, 1.5px -1.5px 0 #3a0000, -1.5px 1.5px 0 #3a0000, 1.5px 1.5px 0 #3a0000, 0 0 6px rgba(0,0,0,.9); }
 </style>
 </head>
 <body>
@@ -96,6 +94,20 @@
     if (s) setTimeout(tick, 1000 - Date.now() % 1000);
   }
   tick();
+  var stops = [[255, 233, 222], [255, 176, 155], [255, 217, 201], [255, 154, 134]];
+  function paint(el) {
+    var txt = el.textContent, n = txt.length, out = '', i, j;
+    for (i = 0; i < n; i++) {
+      var ch = txt.charAt(i);
+      if (ch === ' ') { out += ' '; continue; }
+      var k = (n > 1 ? i / (n - 1) : 0) * (stops.length - 1), a = Math.min(Math.floor(k), stops.length - 2), r = k - a, c = [];
+      for (j = 0; j < 3; j++) c.push(Math.round(stops[a][j] + (stops[a + 1][j] - stops[a][j]) * r));
+      out += '<span style="color:rgb(' + c.join(',') + ')">' + ch.replace('&', '&amp;').replace('<', '&lt;') + '</span>';
+    }
+    el.innerHTML = out;
+  }
+  var ps = document.getElementsByTagName('footer')[0].getElementsByTagName('p');
+  for (var q = 0; q < ps.length; q++) paint(ps[q]);
 })();
 </script>
 </body>

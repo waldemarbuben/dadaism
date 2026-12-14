@@ -33,15 +33,18 @@
   @font-face { font-family: "B52"; src: url("/B52.ttf") format("truetype"); font-display: swap; }
   html, body { margin: 0; min-height: 100%; }
   body { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
-         background: #6e655a url("fon-mozaika.jpg") repeat; font-family: B52, "Times New Roman", serif; color: #fff; }
-  main { width: 1100px; max-width: 94vw; padding: 30px 0; }
-  h1 { font: 62px/1.2 B52, "Times New Roman", serif; margin: 0 0 24px; text-shadow: 2px 2px 0 #000; }
-  #timer { box-sizing: border-box; aspect-ratio: 1030 / 914; display: flex; align-items: flex-end; justify-content: center;
-           padding-bottom: 70px; background: url("ramka-foto.jpg") center / cover; border: 2px solid #fff;
-           font-size: 110px; line-height: 1; font-variant-numeric: tabular-nums; }
+         background: #6e655a url("fon-mozaika.jpg?2") repeat; font-family: B52, "Times New Roman", serif; color: #fff; }
+  main { width: 900px; max-width: 94vw; padding: 30px 0; }
+  h1 { font: 56px/1.2 B52, "Times New Roman", serif; margin: 0 0 24px; text-shadow: 2px 2px 0 #000; }
+  #timer { box-sizing: border-box; aspect-ratio: 3 / 4; display: flex; align-items: flex-end; justify-content: center;
+           padding-bottom: 50px; background: url("ramka-foto.jpg?4") center / cover; border: 2px solid #fff;
+           font-size: 100px; line-height: 1; font-variant-numeric: tabular-nums; }
   .banners { margin-bottom: 24px; }
   .banners a { display: inline-block; margin: 0 14px; }
   .banners img { width: 300px; height: 44px; border: 0; }
+  #timer { gap: 40px; }
+  .u { min-width: 130px; }
+  .u span { display: block; font-size: 30px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -60,7 +63,10 @@
   function two(x) { return (x < 10 ? '0' : '') + x; }
   function tick() {
     var s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    t.textContent = two(Math.floor(s / 86400)) + ':' + two(Math.floor(s / 3600) % 24) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60);
+    var v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+    t.innerHTML = ['дней', 'часов', 'минут', 'секунд'].map(function (name, i) {
+      return '<div class="u">' + two(v[i]) + '<span>' + name + '</span></div>';
+    }).join('');
     if (s) setTimeout(tick, 1000 - Date.now() % 1000);
   }
   tick();

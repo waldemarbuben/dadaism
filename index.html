@@ -64,6 +64,13 @@
   footer { margin-top: 3vh; padding-bottom: 3vh; font: italic 700 calc(var(--f) * .032)/1.4 "Old Standard TT", "Times New Roman", serif; }
   footer p { margin: .4em auto; max-width: 92vw; color: #ffc4b2;
              text-shadow: -2px 0 #3a0000, 2px 0 #3a0000, 0 -2px #3a0000, 0 2px #3a0000, -1.5px -1.5px 0 #3a0000, 1.5px -1.5px 0 #3a0000, -1.5px 1.5px 0 #3a0000, 1.5px 1.5px 0 #3a0000, 0 0 6px rgba(0,0,0,.9); }
+  ::-webkit-scrollbar { width: 14px; height: 14px; }
+  ::-webkit-scrollbar-track { background-color: #2a0a0c; border-left: 1px solid #6a1a1f; box-shadow: inset 2px 0 4px rgba(0,0,0,0.7); }
+  ::-webkit-scrollbar-thumb { background-color: #d78678; border: 1px solid #2a0a0c; box-shadow: inset 1px 1px 0 #ffd0c4, inset -1px -1px 0 #8f2a2e; }
+  ::-webkit-scrollbar-thumb:hover { background-color: #e8998a; }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-corner { background-color: #2a0a0c; }
+  @supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #d78678 #2a0a0c; } }
 </style>
 </head>
 <body>

@@ -71,6 +71,14 @@
   ::-webkit-scrollbar-button { display: none; }
   ::-webkit-scrollbar-corner { background-color: #2a0a0c; }
   @supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #d78678 #2a0a0c; } }
+  .interlude { display: table; margin: 2vh auto 0; font: italic 700 calc(var(--f) * .036)/1.3 "Old Standard TT", "Times New Roman", serif; }
+  .interlude span { display: block; color: #ffc4b2; text-shadow: 0 2px 3px #3a0000, 0 0 6px rgba(0,0,0,.9); }
+  .interlude button { display: block; margin: .3em auto 0; padding: 6px; background: none; border: 0; cursor: pointer; line-height: 0; }
+  .interlude img { border: 0; width: calc(var(--f) * .11); height: auto; image-rendering: pixelated; }
+  .donat { width: -webkit-fit-content; width: fit-content; max-width: 92vw; margin: 2.5vh auto 0; padding: 1.5vh 2.5vw; text-align: center; font-size: calc(var(--f) * .03); }
+  .donat.sneg { width: -webkit-fit-content; width: fit-content; max-width: 92vw; margin: 2.5vh auto 0; padding: 1.5vh 2.5vw; background-image: url("/Aurora-8.jpg"); }
+  .donat a { color: #fff; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.9); white-space: nowrap; }
+  .donat a img { width: 19px; height: 26px; border: 0; margin-left: 4px; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -84,9 +92,19 @@
     <a href="https://hermeticum.ru" target="_blank" rel="noopener" title="hermeticum.ru"><img src="/hermeticum_futer.png" width="380" height="56" alt="hermeticum.ru" border="0"></a>
   </div>
   <div id="timer" role="timer"></div>
+  <div class="interlude">
+    <span>Интерлюдия</span>
+    <button type="button" aria-label="Играть / пауза" onclick="var a=document.getElementById('interlude');if(a.paused)a.play();else a.pause();"><img src="/playradio.gif" alt=""></button>
+    <audio id="interlude" src="/dadainterlude.mp3" preload="none"></audio>
+  </div>
   <footer>
     <p>Знаете, давайте оставим Антарктиду пингвинам, а нефть не будем считать...</p>
     <p>&copy; Виолетта Шуршит, dadaism.ru, 2027</p>
+    <div class="sneg donat">
+      <a href="https://yoomoney.ru/fundraise/1LE9Q299CDA.261109" target="_blank" rel="noopener">Поддержать с РФ<img src="/eye1.gif" width="19" height="26" alt=""></a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://boosty.to/hanszivers/donate" target="_blank" rel="noopener">Поддержать из-за рубежа</a>
+    </div>
   </footer>
 </main>
 <script>
